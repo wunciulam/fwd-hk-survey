@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>香港身份规划测评</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #667085;
+      --line: #e5e7eb;
+      --line-strong: #d0d5dd;
+      --brand: #f97316;
+      --brand-soft: #fff7ed;
+      --brand-dark: #c2410c;
+      --brand-deep: #c2410c;
+      --accent: #f97316;
+      --accent-soft: #ffedd5;
+      --warning-bg: #fff7ed;
+      --warning-text: #c2410c;
+      --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 18px 40px rgba(16, 24, 40, .08);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+    }
+    button, input, textarea, select { font: inherit; }
+    button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    select:focus-visible {
+      outline: 3px solid rgba(249, 115, 22, .24);
+      outline-offset: 2px;
+    }
+    .app {
+      min-height: 100dvh;
+      max-width: 430px;
+      margin: 0 auto;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .top {
+      position: relative;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 20px 18px;
+      z-index: 1;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .eyebrow {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .clear-btn {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      padding: 0 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .clear-btn:active {
+      transform: translateY(1px);
+    }
+    h1 {
+      margin: 14px 0 0;
+      font-size: 25px;
+      line-height: 1.18;
+      font-weight: 760;
+      text-wrap: pretty;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .progress-meta {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .progress {
+      margin-top: 8px;
+      height: 9px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #f2f4f7;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--brand), #fb923c);
+      transition: width .24s ease;
+    }
+    main {
+      min-height: 0;
+      flex: 1;
+      overflow: auto;
+      padding: 18px 16px 104px;
+      position: relative;
+      z-index: 1;
+    }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 16px;
+      box-shadow: none;
+    }
+    .card.emphasis {
+      border-color: #fed7aa;
+      background: #fffaf7;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.26;
+      font-weight: 750;
+      text-wrap: pretty;
+    }
+    .desc {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      text-wrap: pretty;
+    }
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .options.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 12px;
+      text-align: left;
+      font-size: 15px;
+      transition: border-color .18s ease, background .18s ease, color .18s ease;
+      cursor: pointer;
+    }
+    .choice:hover {
+      border-color: #fdba74;
+      background: #fffaf7;
+    }
+    .choice:active {
+      transform: translateY(1px);
+    }
+    .choice small {
+      display: block;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    .choice.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      box-shadow: inset 0 0 0 1px rgba(249, 115, 22, .28);
+    }
+    .box {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .radio .box { border-radius: 999px; }
+    .choice.active .box { border-color: var(--brand); background: var(--brand); }
+    .field {
+      margin-top: 20px;
+    }
+    .input {
+      width: 100%;
+      height: 52px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 0 12px;
+      color: var(--text);
+      outline: none;
+      font-size: 16px;
+    }
+    textarea.input {
+      height: 112px;
+      padding: 12px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .input:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-soft);
+    }
+    .select-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .note {
+      margin-top: 16px;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid #fed7aa;
+      color: var(--brand-dark);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.65;
+      font-weight: 650;
+    }
+    .badge {
+      display: inline-flex;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 14px;
+    }
+    .badge::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--brand);
+      margin: auto 6px auto 0;
+    }
+    .result-title { font-size: 24px; }
+    .summary {
+      white-space: pre-wrap;
+      margin: 14px 0 0;
+      color: #374151;
+      font-size: 14px;
+      line-height: 1.7;
+      background: #f9fafb;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      max-height: 260px;
+      overflow: auto;
+    }
+    .summary-details {
+      margin-top: 14px;
+    }
+    .summary-details > summary {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--brand-dark);
+      font-size: 14px;
+      font-weight: 750;
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+    .summary-details > summary::-webkit-details-marker { display: none; }
+    .summary-details .open-label { display: none; }
+    .summary-details[open] .closed-label { display: none; }
+    .summary-details[open] .open-label { display: inline; }
+    .advisor {
+      margin-top: 12px;
+      text-align: center;
+    }
+    .qr {
+      width: min(220px, 78vw);
+      height: min(220px, 78vw);
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-top: 16px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .toast {
+      display: none;
+      margin-top: 12px;
+      border-radius: var(--radius);
+      background: var(--warning-bg);
+      color: var(--warning-text);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 650;
+    }
+    .toast.show { display: block; }
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 430px;
+      margin: 0 auto;
+      z-index: 20;
+      border-top: 1px solid var(--line);
+      background: rgba(255, 255, 255, .96);
+      backdrop-filter: blur(10px);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      height: 44px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #475467;
+      padding: 0 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn.prev { width: 96px; }
+    .btn.primary {
+      flex: 1;
+      border-color: var(--brand);
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 10px 18px rgba(249, 115, 22, .18);
+    }
+    .btn:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+    }
+    .btn.primary:disabled {
+      opacity: 1;
+      border-color: #fed7aa;
+      background: #fed7aa;
+      color: rgba(255, 255, 255, .82);
+      box-shadow: none;
+    }
+    .restart {
+      margin: 12px auto 0;
+      display: block;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--brand-dark);
+      padding: 0 14px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="topbar">
+        <p class="eyebrow">香港身份规划测评</p>
+        <button id="clearBtn" class="clear-btn" type="button">清空重填</button>
+      </div>
+      <h1 id="pageTitle">看看你更适合哪种香港身份方案</h1>
+      <p id="pageSubtitle" class="subtitle">用几分钟完成测评，获取一份清晰的规划参考。</p>
+      <div class="progress-meta">
+        <span id="stageLabel">办理需求</span>
+        <span id="stepCount">1 / 6</span>
+      </div>
+      <div class="progress"><span id="progressBar" style="width: 0"></span></div>
+    </header>
+    <main id="main"></main>
+    <footer id="footer">
+      <div class="actions">
+        <button id="prevBtn" class="btn prev" type="button">上一步</button>
+        <button id="nextBtn" class="btn primary" type="button">下一题</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const CONFIG = {
+      submitEndpoint: "https://hk-id-d8ge4vi14100e480c-1312504366.ap-shanghai.app.tcloudbase.com/submitLead",
+      localDraftKey: "hk-identity-h5-draft",
+      localLeadKey: "hk-identity-h5-leads",
+      advisor: {
+        wechatQrCodeUrl: "../assets/advisor-wechat.png",
+      }
+    };
+
+    const ageOptions = [
+      { value: "under30", label: "30 岁及以下" },
+      { value: "31to40", label: "31-40 岁" },
+      { value: "41to50", label: "41-50 岁" },
+      { value: "over50", label: "51 岁及以上" }
+    ];
+    const educationOptions = [
+      { value: "associate", label: "大专及以下" },
+      { value: "bachelor", label: "本科" },
+      { value: "master", label: "硕士" },
+      { value: "phd", label: "博士" },
+      { value: "other", label: "其他" }
+    ];
+    const incomeOptions = [
+      { value: "under100", label: "100 万以下" },
+      { value: "100to249", label: "100 万-249 万" },
+      { value: "over250", label: "250 万及以上" },
+      { value: "undisclosed", label: "暂不方便透露" }
+    ];
+
+    const universityGroups = [
+      { country: "中国内地", universities: ["清华大学","北京大学","复旦大学","浙江大学","上海交通大学","中国科学技术大学","中山大学","南京大学","华中科技大学","武汉大学","西安交通大学","哈尔滨工业大学","中南大学","四川大学","北京航空航天大学","东南大学","北京理工大学","同济大学","中国人民大学","北京师范大学","南开大学","天津大学","中国科学院大学"] },
+      { country: "中国香港", universities: ["香港大学","香港中文大学","香港科技大学","香港城市大学","香港理工大学"] },
+      { country: "阿根廷", universities: ["Universidad de Buenos Aires (UBA)"] },
+      { country: "澳洲", universities: ["University of Melbourne","University of Sydney","The University of Queensland","Monash University","Australian National University","University of New South Wales","The University of Western Australia","University of Adelaide","University of Technology Sydney","Adelaide University"] },
+      { country: "奥地利", universities: ["University of Vienna"] },
+      { country: "比利时", universities: ["KU Leuven","Ghent University"] },
+      { country: "巴西", universities: ["University of São Paulo"] },
+      { country: "加拿大", universities: ["University of Toronto","University of British Columbia","McGill University","McMaster University","University of Montreal","University of Alberta"] },
+      { country: "智利", universities: ["Pontificia Universidad Católica de Chile"] },
+      { country: "丹麦", universities: ["University of Copenhagen","Technical University of Denmark","Aarhus University"] },
+      { country: "芬兰", universities: ["University of Helsinki"] },
+      { country: "法国", universities: ["Sorbonne University","Université Paris Cité (formerly Université de Paris)","Université Paris-Saclay","Université PSL","Institut Polytechnique de Paris"] },
+      { country: "德国", universities: ["Ludwig-Maximilians-Universität München","Heidelberg University","Technical University of Munich","Humboldt-Universität zu Berlin","Freie Universität Berlin","RWTH Aachen University","University of Tübingen","Charité - Universitätsmedizin Berlin","University of Bonn","Karlsruhe Institute of Technology (KIT)"] },
+      { country: "爱尔兰", universities: ["Trinity College Dublin, The University of Dublin"] },
+      { country: "以色列", universities: ["Weizmann Institute of Science","Technion-Israel Institute of Technology","The Hebrew University of Jerusalem"] },
+      { country: "意大利", universities: ["Politecnico di Milano"] },
+      { country: "日本", universities: ["The University of Tokyo","Kyoto University","Tokyo Institute of Technology (Tokyo Tech)","Osaka University","Tohoku University","Nagoya University"] },
+      { country: "马来西亚", universities: ["Universiti Malaya (UM)"] },
+      { country: "墨西哥", universities: ["Universidad Nacional Autónoma de México (UNAM)"] },
+      { country: "荷兰", universities: ["University of Amsterdam","Utrecht University","Erasmus University Rotterdam","Wageningen University & Research","Vrije Universiteit Amsterdam","Leiden University","University of Groningen","Delft University of Technology","Hotelschool The Hague"] },
+      { country: "新西兰", universities: ["The University of Auckland"] },
+      { country: "挪威", universities: ["University of Oslo"] },
+      { country: "俄罗斯", universities: ["Lomonosov Moscow State University"] },
+      { country: "沙特阿拉伯", universities: ["King Abdulaziz University","King Abdullah University of Science and Technology","King Saud University","King Fahd University of Petroleum & Minerals"] },
+      { country: "新加坡", universities: ["National University of Singapore","Nanyang Technological University, Singapore"] },
+      { country: "韩国", universities: ["Seoul National University","Korea Advanced Institute of Science and Technology (KAIST)","Korea University","Yonsei University","Pohang University of Science And Technology (POSTECH)","Sungkyunkwan University (SKKU)"] },
+      { country: "西班牙", universities: ["University of Barcelona"] },
+      { country: "瑞典", universities: ["Karolinska Institute","Lund University","KTH Royal Institute of Technology","Uppsala University","Stockholm University"] },
+      { country: "瑞士", universities: ["ETH Zurich - Swiss Federal Institute of Technology","École Polytechnique Fédérale de Lausanne","University of Zurich","University of Geneva","University of Basel","University of Bern","EHL Hospitality Business School","Swiss Hotel Management School","Les Roches Global Hospitality Management Education","Glion Institute of Higher Education","Cesar Ritz Colleges Switzerland"] },
+      { country: "台湾", universities: ["国立台湾大学"] },
+      { country: "英国", universities: ["University of Oxford","University of Cambridge","Imperial College London","University College London","University of Edinburgh","King’s College London","University of Manchester","University of Bristol","University of Southampton","University of Glasgow","University of Birmingham","London School of Economics and Political Science","University of Warwick","Durham University","University of St Andrews","University of Leeds","The University of Sheffield","University of Nottingham","Queen Mary University of London","Royal College of Art","University of the Arts London"] },
+      { country: "美国", universities: ["Harvard University","Massachusetts Institute of Technology","Stanford University","University of California, Berkeley","California Institute of Technology","Columbia University","Princeton University","University of Washington","Yale University","Johns Hopkins University","University of California, Los Angeles","The University of Chicago","University of California, San Francisco","University of Pennsylvania","University of California, San Diego","University of Michigan-Ann Arbor","Duke University","Cornell University","Northwestern University","New York University","Washington University in St. Louis","University of North Carolina--Chapel Hill","University of Wisconsin-Madison","University of Texas at Austin","University of California, Santa Barbara","University of Pittsburgh","University of Colorado--Boulder","Ohio State University--Columbus","Boston University","University of Maryland, College Park","University of Illinois at Urbana-Champaign","University of California, Santa Cruz","University of California, Davis","University of Southern California","Rockefeller University","Georgia Institute of Technology","Pennsylvania State University","Emory University","Vanderbilt University","Icahn School of Medicine at Mount Sinai","Carnegie Mellon University","University of Arizona","Michigan State University","Brown University","University of California, Irvine","University of Minnesota--Twin Cities","University of Florida","Rice University","Purdue University - West Lafayette","Dartmouth College","The University of Texas Southwestern Medical Center at Dallas","The University of Texas M. D. Anderson Cancer Center","Parsons School of Design, the New School","Rhode Island School of Design","University of Massachusetts"] }
+    ];
+
+    const qmasItems = [
+      { key: "under50", auto: true },
+      { key: "masterOrDoctor", auto: true },
+      {
+        key: "stem",
+        title: "硕士或博士是否与 STEM 学科有关？",
+        description: "科学、科技、工程或数学方向。",
+        requiresMasterOrDoctor: true,
+        options: [{ value: "yes", label: "是" }, { value: "no", label: "否" }]
+      },
+      {
+        key: "englishAbility",
+        title: "你的英语能力",
+        description: "可以多选，选择符合你的语言能力证明。",
+        multiple: true,
+        positiveKeys: ["english", "twoLanguages"],
+        uncertainKey: "englishAbilityUnknown",
+        options: [
+          { value: "english", label: "我具备良好的英文书写及口语能力", description: "例如雅思、托福、大学英语六级、英文授课或工作证明。" },
+          { value: "twoLanguages", label: "我还具备另一种语言的良好书写及口语能力", description: "其他语言通常需要证书证明。" },
+          { value: "englishAbilityUnknown", label: "我需要顾问协助判断英语能力", description: "如果不确定材料是否符合要求，可以先选择这一项。" }
+        ]
+      },
+      {
+        key: "workExperience",
+        title: "你的工作经历",
+        description: "可以多选，选择符合你的工作背景。",
+        multiple: true,
+        positiveKeys: ["expertExp", "famousCompany", "targetIndustry", "internationalExp"],
+        uncertainKey: "workExperienceUnknown",
+        options: [
+          { value: "expertExp", label: "我有不少于 5 年学位程度或专家水平工作经验", description: "例如专业岗位、管理岗位或专家型工作经历。" },
+          { value: "famousCompany", label: "我有不少于 3 年跨国公司或知名企业经验", description: "如上市公司、全球 2000 强、财富世界 500 强等。" },
+          { value: "targetIndustry", label: "我有不少于 3 年特定领域或产业经验", description: "如创新科技、金融、国际贸易，人才清单领域也可计入。" },
+          { value: "internationalExp", label: "我有不少于 2 年国际工作经验", description: "即在申请人原居国家或地区以外的工作经验。" },
+          { value: "workExperienceUnknown", label: "我需要顾问协助判断工作经历", description: "如果不确定经历是否符合要求，可以先选择这一项。" }
+        ]
+      },
+      { key: "qmasIncome", auto: true },
+      {
+        key: "businessOwnership",
+        title: "你的业务所有权",
+        description: "可以多选，选择符合你的企业或股权情况。",
+        multiple: true,
+        positiveKeys: ["profitableCompany", "listedCompany"],
+        uncertainKey: "businessOwnershipUnknown",
+        options: [
+          { value: "profitableCompany", label: "我拥有全年盈利达港币 500 万或以上的公司", description: "非上市公司通常需要 50% 以上股份。" },
+          { value: "listedCompany", label: "我拥有上市公司股份", description: "上市公司通常需要 10% 以上股份。" },
+          { value: "businessOwnershipUnknown", label: "我需要顾问协助判断业务所有权", description: "如果不确定企业或股权材料是否符合要求，可以先选择这一项。" }
+        ]
+      }
+    ];
+
+    const masterSteps = [
+      { id: "master.undergraduateSchool", type: "text", title: "你的本科院校是？", description: "请直接填写完整学校名称，方便后续评估申请梯度。", placeholder: "例如：深圳大学" },
+      { id: "master.graduationTime", type: "text", title: "你的毕业时间是？", description: "选择毕业年月即可，不需要精确到日期。", placeholder: "例如：2024-06" },
+      { id: "master.major", type: "choice", title: "你的就读专业是？", description: "选择本科或最高学历阶段最接近的专业方向。", custom: true, options: ["商科 / 管理","金融 / 会计 / 经济","计算机 / 数据 / 人工智能","工程 / 理工科","教育 / 语言 / 传媒","社科 / 法律 / 公共管理","医学 / 生命科学","艺术 / 设计","其他专业 / 自定义"].map(asOption) },
+      { id: "master.grade", type: "choice", title: "你的大学成绩是多少？", description: "均分或绩点选择一个大致区间即可。", custom: true, options: ["均分 85+ / GPA 3.5+","均分 80-84 / GPA 3.2-3.49","均分 75-79 / GPA 3.0-3.19","均分 70-74 / GPA 2.5-2.99","均分 70 以下 / GPA 2.5 以下","暂不确定，需要顾问协助换算","其他成绩 / 自定义"].map(asOption) },
+      { id: "master.englishScore", type: "choice", title: "你的英语成绩是？", description: "选择目前已有或最接近的语言证明。", custom: true, options: ["雅思 7.0 及以上","雅思 6.5","雅思 6.0","托福 90+","托福 80-89","大学英语六级 500+","英文授课 / 英文工作证明","暂无语言成绩","其他语言成绩 / 自定义"].map(asOption) },
+      { id: "master.destination", type: "choice", title: "你的留学意向目的地是？", description: "如没有特别偏好，可先选择香港。", custom: true, options: ["香港","香港为主，也考虑新加坡","香港为主，也考虑英国 / 澳洲","港澳地区都可以考虑","暂无明确偏好","其他目的地 / 自定义"].map(asOption) },
+      { id: "master.targetMajor", type: "choice", title: "你考虑申请什么专业方向？", description: "选择你感兴趣的大致申请方向。", custom: true, options: ["商科 / 管理","金融 / 会计 / 经济","商业分析 / 数据 / AI","教育 / 语言 / 传媒","社科 / 公共政策 / 法律","工程 / 理科","艺术 / 设计","还没确定，希望顾问推荐","其他方向 / 自定义"].map(asOption) },
+      { id: "master.intakeYear", type: "text", title: "你计划什么时候入读？", description: "选择计划入学年月即可，不需要精确到日期。", placeholder: "例如：2026-09" },
+      { id: "master.awards", type: "choice", title: "是否有其他个人奖项或资格证书？", description: "如没有可以跳过。", custom: true, optional: true, options: ["暂无","奖学金 / 荣誉称号","学科竞赛 / 商赛奖项","职业资格证书","论文 / 作品 / 专利","其他奖项证书 / 自定义"].map(asOption) },
+      { id: "master.workExperience", type: "choice", title: "是否有实习或工作经验？", description: "如没有可以跳过。", custom: true, optional: true, options: ["暂无","1 段实习","2 段及以上实习","已有全职工作经验（1 年以内）","已有全职工作经验（1-3 年）","已有全职工作经验（3 年以上）","创业 / 项目经历","其他经历 / 自定义"].map(asOption) },
+      { id: "master.research", type: "choice", title: "是否有科研项目经历？", description: "如没有可以跳过。", custom: true, optional: true, options: ["暂无","课程项目 / 毕业设计","科研课题 / 实验室经历","论文 / 会议 / 专利","行业项目 / 作品集","其他科研项目 / 自定义"].map(asOption) }
+    ];
+
+    const contactSteps = [
+      { id: "kyc.city", type: "text", title: "你现在所在城市是？", description: "填写你目前长期生活或工作的城市。", placeholder: "例如：上海" },
+      { id: "kyc.name", type: "text", title: "怎么称呼你？", description: "填写姓名、姓氏或昵称都可以。", placeholder: "例如：李先生" },
+      { id: "kyc.contact", type: "text", title: "你的手机或微信号是？", description: "手机号或微信号二选一填写即可。", placeholder: "手机号或微信号" }
+    ];
+
+    const initialAnswers = {
+      profile: { age: "", education: "", schoolCountry: "", school: "", income: "" },
+      qmas: {},
+      kyc: { reason: "", city: "", name: "", contact: "" },
+      master: {}
+    };
+    for (const item of qmasItems) {
+      const keys = item.multiple ? [...(item.positiveKeys || []), item.uncertainKey].filter(Boolean) : [item.key];
+      keys.forEach((key) => initialAnswers.qmas[key] = null);
+    }
+    masterSteps.forEach((step) => initialAnswers.master[step.id.replace("master.", "")] = "");
+
+    let answers = loadDraft()?.answers || clone(initialAnswers);
+    let stepIndex = loadDraft()?.stepIndex || 0;
+    let submitState = { status: "idle", error: "", leadId: null };
+    let autoAdvanceTimer = null;
+
+    const main = document.getElementById("main");
+    const footer = document.getElementById("footer");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const clearBtn = document.getElementById("clearBtn");
+
+    function asOption(label) { return { value: label, label }; }
+    function label(options, value) {
+      return options.find((option) => option.value === value)?.label || value || "未填写";
+    }
+    function universityGroup(country) {
+      return universityGroups.find((group) => group.country === country);
+    }
+    function hasDegreePath(data = answers) {
+      return data.profile.education !== "associate";
+    }
+    function hasMasterOrDoctor(data = answers) {
+      return data.profile.education === "master" || data.profile.education === "phd";
+    }
+    function routeBase(data = answers) {
+      const group = universityGroup(data.profile.schoolCountry);
+      if (hasDegreePath(data) && group && group.universities.includes(data.profile.school)) return "talentBC";
+      if (data.profile.income === "over250") return "talentA";
+      return "qmas";
+    }
+    function qmasScore(data = answers) {
+      let score = 0;
+      if (data.profile.age && data.profile.age !== "over50") score += 1;
+      if (hasMasterOrDoctor(data)) score += 1;
+      if (hasMasterOrDoctor(data) && data.qmas.stem === true) score += 1;
+      if (data.qmas.english || data.qmas.twoLanguages) score += 1;
+      if (data.qmas.expertExp || data.qmas.famousCompany || data.qmas.targetIndustry || data.qmas.internationalExp) score += 1;
+      if (data.profile.income === "100to249" || data.profile.income === "over250") score += 1;
+      if (data.qmas.profitableCompany || data.qmas.listedCompany) score += 1;
+      return score;
+    }
+    function finalRoute(data = answers) {
+      const base = routeBase(data);
+      if (base === "talentA" || base === "talentBC") return base;
+      return qmasScore(data) >= 6 ? "qmas" : "master";
+    }
+    function routeCopy(route) {
+      const map = {
+        talentBC: {
+          title: "建议优先了解高才 B/C",
+          reason: "从目前填写的信息看，可以优先沟通高才 B/C。",
+          next: "",
+          label: "高才 B/C"
+        },
+        talentA: {
+          title: "建议优先了解高才 A",
+          reason: "从目前填写的信息看，可以优先沟通高才 A。",
+          next: "",
+          label: "高才 A"
+        },
+        qmas: {
+          title: "建议了解优才",
+          reason: "从目前填写的信息看，可以继续沟通优才。",
+          next: "",
+          label: "优才"
+        },
+        master: {
+          title: "建议了解香港硕士",
+          reason: "从目前填写的信息看，可以继续沟通香港硕士。",
+          next: "下一步建议补充成绩、语言和申请时间安排，进一步确认可选择的项目。",
+          label: "香港硕士"
+        }
+      };
+      return map[route];
+    }
+
+    function steps() {
+      const base = [
+        {
+          id: "kyc.reason",
+          type: "choice",
+          title: "你主要为什么办理香港身份？",
+          description: "可以多选。",
+          multiple: true,
+          options: ["子女教育","资产配置","税务/身份规划","工作发展","海外生活备用","其他"].map(asOption)
+        },
+        { id: "profile.age", type: "choice", title: "你的年龄范围是？", description: "请选择当前年龄所在范围。", options: ageOptions },
+        { id: "profile.education", type: "choice", title: "你的最高学历是？", description: "请选择已经取得的学历。", options: educationOptions }
+      ];
+      if (hasDegreePath()) {
+        base.push({
+          id: "profile.schoolCountry",
+          type: "country",
+          title: "你的本科院校所在国家/地区是？",
+          description: "先选择本科院校所在国家或地区。",
+          options: universityGroups.map((group) => ({ value: group.country, label: group.country, description: `${group.universities.length} 所合资格大学` }))
+        });
+        const group = universityGroup(answers.profile.schoolCountry);
+        base.push({
+          id: "profile.school",
+          type: "choice",
+          title: "你的本科学校是？",
+          description: group ? "大学一行一个。如果没有看到对应选项，请选择“其他”。" : "请先选择本科院校所在国家或地区。",
+          options: group ? [...group.universities.map(asOption), asOption("其他")] : []
+        });
+      }
+      base.push({ id: "profile.income", type: "choice", title: "你的年薪范围是？", description: "可按港币或等值外币、人民币折算选择。", options: incomeOptions });
+
+      if (!basicComplete()) return base;
+
+      const baseRoute = routeBase();
+      const conclusion = baseRoute === "talentBC"
+        ? { id: "preliminaryConclusion", type: "info", badge: "初步结论", title: "初步看，你适合优先了解高才 B/C", description: "接下来补充几项联系信息，方便后续继续沟通。", note: "这不是最终申请结果，具体仍需结合材料进一步确认。", actionLabel: "继续填写" }
+        : baseRoute === "talentA"
+          ? { id: "preliminaryConclusion", type: "info", badge: "初步结论", title: "初步看，你适合优先了解高才 A", description: "接下来补充几项联系信息，方便后续继续沟通。", note: "这不是最终申请结果，具体仍需结合材料进一步确认。", actionLabel: "继续填写" }
+          : { id: "preliminaryConclusion", type: "info", badge: "初步结论", title: "初步看，可以继续评估优才申请", description: "基础信息暂时还不能直接给出完整建议，需要继续确认几项优才相关情况。", actionLabel: "开始评估" };
+
+      if (baseRoute === "talentBC" || baseRoute === "talentA") {
+        return [...base, conclusion, ...contactSteps, { id: "result", type: "result" }];
+      }
+
+      const qmasSteps = qmasItems
+        .filter((item) => !item.auto && (!item.requiresMasterOrDoctor || hasMasterOrDoctor()))
+        .map((item) => ({ ...item, id: `qmas.${item.key}`, type: "choice" }));
+
+      if (qmasScore() >= 6) {
+        return [...base, conclusion, ...qmasSteps, ...contactSteps, { id: "result", type: "result" }];
+      }
+      return [...base, conclusion, ...qmasSteps, { id: "masterIntro", type: "info", badge: "结论", title: "暂不满足优才申请要求，建议继续了解香港硕士", description: "可以补充几项升学信息，作为后续沟通参考。", note: "这不是最终申请结果，具体仍需结合材料进一步确认。", actionLabel: "继续补充信息" }, ...masterSteps, ...contactSteps, { id: "result", type: "result" }];
+    }
+
+    function basicComplete() {
+      return Boolean(
+        answers.kyc.reason &&
+        answers.profile.age &&
+        answers.profile.education &&
+        (!hasDegreePath() || (answers.profile.schoolCountry && answers.profile.school)) &&
+        answers.profile.income
+      );
+    }
+
+    function getValue(id) {
+      if (id === "kyc.reason") return answers.kyc.reason.split("、").filter(Boolean);
+      if (id.startsWith("profile.")) return answers.profile[id.replace("profile.", "")];
+      if (id.startsWith("kyc.")) return answers.kyc[id.replace("kyc.", "")];
+      if (id.startsWith("master.")) return answers.master[id.replace("master.", "")];
+      if (id.startsWith("qmas.")) {
+        const item = qmasItems.find((entry) => entry.key === id.replace("qmas.", ""));
+        if (item?.multiple) return item.options.filter((option) => answers.qmas[option.value] === true).map((option) => option.value);
+        const value = answers.qmas[id.replace("qmas.", "")];
+        if (value === true) return "yes";
+        if (value === false) return "no";
+        return "";
+      }
+      return "";
+    }
+
+    function setValue(id, value, step) {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      if (id.startsWith("profile.")) {
+        const key = id.replace("profile.", "");
+        answers.profile[key] = value;
+        if (key === "education" && value === "associate") {
+          answers.profile.schoolCountry = "";
+          answers.profile.school = "";
+        }
+        if (key === "schoolCountry") answers.profile.school = "";
+      } else if (id.startsWith("kyc.") && id !== "kyc.reason") {
+        answers.kyc[id.replace("kyc.", "")] = value;
+      } else if (id.startsWith("master.")) {
+        answers.master[id.replace("master.", "")] = value;
+      } else if (id.startsWith("qmas.")) {
+        const key = id.replace("qmas.", "");
+        const item = qmasItems.find((entry) => entry.key === key);
+        if (item?.multiple) {
+          if (!item.options.some((option) => option.value === value)) return;
+          const next = !answers.qmas[value];
+          answers.qmas[value] = next;
+          if (next && value === item.uncertainKey) (item.positiveKeys || []).forEach((positive) => answers.qmas[positive] = false);
+          if (next && value !== item.uncertainKey && item.uncertainKey) answers.qmas[item.uncertainKey] = false;
+        } else {
+          answers.qmas[key] = value === "yes";
+        }
+      } else if (id === "kyc.reason") {
+        const values = new Set(getValue(id));
+        values.has(value) ? values.delete(value) : values.add(value);
+        answers.kyc.reason = [...values].join("、");
+      }
+      persist();
+      if (!step) {
+        const allSteps = steps();
+        nextBtn.disabled = !valid(allSteps[stepIndex]);
+        return;
+      }
+      render();
+      if (step?.type === "choice" && !step.multiple && id !== "profile.schoolCountry") {
+        autoAdvanceTimer = setTimeout(() => {
+          autoAdvanceTimer = null;
+          goNext();
+        }, 520);
+      }
+    }
+
+    function valid(step) {
+      if (step.type === "info" || step.type === "result") return true;
+      if (step.optional) return true;
+      const value = getValue(step.id);
+      if (Array.isArray(value)) return value.length > 0;
+      return Boolean(String(value || "").trim());
+    }
+
+    function stage(step) {
+      if (step.id === "kyc.reason") return "办理需求";
+      if (step.id?.startsWith("profile.")) return "基本信息";
+      if (step.id?.startsWith("qmas.")) return "补充问题";
+      if (step.id?.startsWith("master.")) return "升学背景";
+      if (step.id?.startsWith("kyc.")) return "联系信息";
+      if (step.id === "preliminaryConclusion") return "初步结论";
+      if (step.id === "masterIntro") return "下一步";
+      if (step.type === "result") return routeCopy(finalRoute()).label;
+      return "测评";
+    }
+
+    function render() {
+      const allSteps = steps();
+      if (stepIndex >= allSteps.length) stepIndex = allSteps.length - 1;
+      const step = allSteps[stepIndex];
+      document.getElementById("pageTitle").textContent = step.id?.startsWith("qmas.") ? "你正在进行优才申请评估" : "看看你更适合哪种香港身份方案";
+      document.getElementById("pageSubtitle").textContent = step.id?.startsWith("qmas.") ? "请继续回答以下问题。" : "用几分钟完成测评，获取一份清晰的规划参考。";
+      document.getElementById("stageLabel").textContent = stage(step);
+      document.getElementById("stepCount").textContent = `${stepIndex + 1} / ${allSteps.length}`;
+      document.getElementById("progressBar").style.width = `${((stepIndex + 1) / allSteps.length) * 100}%`;
+      main.innerHTML = "";
+      if (step.type === "choice" || step.type === "country") renderChoice(step);
+      if (step.type === "text") renderText(step);
+      if (step.type === "info") renderInfo(step);
+      if (step.type === "result") renderResult();
+      footer.style.display = step.type === "result" ? "none" : "block";
+      prevBtn.disabled = stepIndex === 0;
+      nextBtn.disabled = !valid(step);
+      nextBtn.textContent = step.type === "info" ? (step.actionLabel || "继续") : step.optional && !getValue(step.id) ? "跳过" : "下一题";
+      persist();
+    }
+
+    function renderChoice(step) {
+      const selected = getValue(step.id);
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `<h2>${escapeHtml(step.title)}</h2><p class="desc">${escapeHtml(step.description || "")}</p>`;
+      const wrap = document.createElement("div");
+      wrap.className = `options ${step.type === "country" ? "two" : ""}`;
+      if (!step.options.length) {
+        wrap.innerHTML = `<p class="desc">请先完成上一题。</p>`;
+      }
+      for (const option of step.options) {
+        const button = document.createElement("button");
+        const active = Array.isArray(selected) ? selected.includes(option.value) : selected === option.value;
+        button.type = "button";
+        button.dataset.stepId = step.id;
+        button.dataset.optionValue = option.value;
+        button.className = `choice ${step.multiple ? "multi" : "radio"} ${active ? "active" : ""}`;
+        button.setAttribute("aria-pressed", active ? "true" : "false");
+        button.innerHTML = `<span><strong>${escapeHtml(option.label)}</strong>${option.description ? `<small>${escapeHtml(option.description)}</small>` : ""}</span><span class="box">${active ? "✓" : ""}</span>`;
+        wrap.appendChild(button);
+      }
+      card.appendChild(wrap);
+      main.appendChild(card);
+    }
+
+    function renderText(step) {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `<h2>${escapeHtml(step.title)}</h2><p class="desc">${escapeHtml(step.description || "")}</p>`;
+      const field = document.createElement("div");
+      field.className = "field";
+      field.innerHTML = `<input class="input" type="text" value="${escapeAttr(getValue(step.id))}" placeholder="${escapeAttr(step.placeholder || "")}">`;
+      const input = field.querySelector("input");
+      input.addEventListener("input", (event) => {
+        setValue(step.id, event.target.value, null);
+      });
+      card.appendChild(field);
+      main.appendChild(card);
+      input.focus({ preventScroll: true });
+    }
+
+    function renderInfo(step) {
+      const card = document.createElement("article");
+      card.className = "card emphasis";
+      card.innerHTML = `<span class="badge">${escapeHtml(step.badge)}</span><h2>${escapeHtml(step.title)}</h2><p class="desc">${escapeHtml(step.description)}</p>${step.note ? `<div class="note">${escapeHtml(step.note)}</div>` : ""}`;
+      main.appendChild(card);
+    }
+
+    function renderResult() {
+      const route = finalRoute();
+      const copy = routeCopy(route);
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="badge">适合方案</span>
+        <h2 class="result-title">${escapeHtml(copy.title)}</h2>
+        <p class="desc">${escapeHtml(copy.reason)}</p>
+        <div id="submitToast" class="toast ${submitState.error || submitState.status === "submitted" ? "show" : ""}">${escapeHtml(submitState.error || (submitState.status === "submitted" ? "已提交。顾问会根据你的测评信息继续跟进。" : ""))}</div>
+        <details class="summary-details">
+          <summary><span class="closed-label">展开测评摘要</span><span class="open-label">收起测评摘要</span></summary>
+          <div class="summary" id="summaryBox">${escapeHtml(summaryText(route))}</div>
+        </details>
+      `;
+      main.appendChild(card);
+
+      const advisor = document.createElement("section");
+      advisor.className = "card advisor";
+      advisor.innerHTML = `
+        <img class="qr" src="${CONFIG.advisor.wechatQrCodeUrl}" alt="顾问微信二维码">
+        <p class="desc" style="font-weight:700;color:var(--text)">长按二维码添加顾问微信，发送“香港身份测评”，领取你的初步方案解读</p>
+        <button class="btn primary" style="width:100%;margin-top:16px" type="button" id="resultRestartBtn">重新填写</button>
+      `;
+      main.appendChild(advisor);
+      if (submitState.status === "idle") submitLead();
+    }
+
+    function summaryText(route) {
+      const copy = routeCopy(route);
+      const lines = [
+        "香港身份测评摘要",
+        `适合方案：${copy.label}`,
+        `优才分数：${qmasScore()} / 7`,
+        `年龄：${label(ageOptions, answers.profile.age)}`,
+        `最高学历：${label(educationOptions, answers.profile.education)}`,
+        `本科院校地区：${answers.profile.schoolCountry || "未填写"}`,
+        `本科学校：${answers.profile.school || "未填写"}`,
+        `年薪范围：${label(incomeOptions, answers.profile.income)}`,
+        "",
+        "联系信息",
+        `办理原因：${answers.kyc.reason || "未填写"}`,
+        `所在城市：${answers.kyc.city || "未填写"}`,
+        `如何称呼：${answers.kyc.name || "未填写"}`,
+        `手机或微信号：${answers.kyc.contact || "未填写"}`
+      ];
+      if (route === "master") {
+        lines.push(
+          "",
+          "香港硕士申请信息",
+          `本科院校：${answers.master.undergraduateSchool || "未填写"}`,
+          `毕业时间：${answers.master.graduationTime || "未填写"}`,
+          `就读专业：${answers.master.major || "未填写"}`,
+          `大学成绩：${answers.master.grade || "未填写"}`,
+          `英语成绩：${answers.master.englishScore || "未填写"}`,
+          `意向目的地：${answers.master.destination || "未填写"}`,
+          `申请方向：${answers.master.targetMajor || "未填写"}`,
+          `计划入读时间：${answers.master.intakeYear || "未填写"}`,
+          `奖项/证书：${answers.master.awards || "无"}`,
+          `实习/工作经验：${answers.master.workExperience || "无"}`,
+          `科研项目：${answers.master.research || "无"}`
+        );
+      }
+      return lines.join("\n");
+    }
+
+    async function submitLead() {
+      if (submitState.status === "submitting" || submitState.status === "submitted" || submitState.status === "failed") return;
+      submitState = { status: "submitting", error: "", leadId: null };
+      const route = finalRoute();
+      const payload = {
+        source: "hk-identity-h5",
+        createdAt: new Date().toISOString(),
+        answers,
+        resultSummary: {
+          path: route,
+          pathLabel: routeCopy(route).label,
+          qmasScore: qmasScore(),
+          reason: routeCopy(route).reason,
+          next: routeCopy(route).next,
+          summary: summaryText(route)
+        }
+      };
+      try {
+        if (CONFIG.submitEndpoint) {
+          const response = await fetch(CONFIG.submitEndpoint, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error(`提交失败：${response.status}`);
+        } else {
+          const leads = JSON.parse(localStorage.getItem(CONFIG.localLeadKey) || "[]");
+          leads.push(payload);
+          localStorage.setItem(CONFIG.localLeadKey, JSON.stringify(leads));
+        }
+        submitState = { status: "submitted", error: "", leadId: Date.now() };
+        localStorage.removeItem(CONFIG.localDraftKey);
+      } catch (error) {
+        submitState = { status: "failed", error: "", leadId: null };
+      }
+      updateSubmitToast();
+    }
+
+    function updateSubmitToast() {
+      const toast = document.getElementById("submitToast");
+      if (!toast) return;
+      const message = submitState.error || (submitState.status === "submitted" ? "已提交。顾问会根据你的测评信息继续跟进。" : "");
+      toast.textContent = message;
+      toast.classList.toggle("show", Boolean(message));
+    }
+
+    function goNext() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      const allSteps = steps();
+      const step = allSteps[stepIndex];
+      if (!valid(step)) return;
+      stepIndex = Math.min(stepIndex + 1, steps().length - 1);
+      render();
+      main.scrollTop = 0;
+    }
+    function goPrev() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      stepIndex = Math.max(stepIndex - 1, 0);
+      render();
+      main.scrollTop = 0;
+    }
+    function restart() {
+      if (autoAdvanceTimer) {
+        clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      answers = clone(initialAnswers);
+      stepIndex = 0;
+      submitState = { status: "idle", error: "", leadId: null };
+      localStorage.removeItem(CONFIG.localDraftKey);
+      localStorage.removeItem(CONFIG.localLeadKey);
+      render();
+    }
+    function confirmRestart() {
+      if (window.confirm("确定清空所有已选答案并重新填写吗？")) restart();
+    }
+    function persist() {
+      localStorage.setItem(CONFIG.localDraftKey, JSON.stringify({ answers, stepIndex }));
+    }
+    function loadDraft() {
+      try { return JSON.parse(localStorage.getItem(CONFIG.localDraftKey) || "null"); } catch { return null; }
+    }
+    function clone(value) {
+      return typeof structuredClone === "function" ? structuredClone(value) : JSON.parse(JSON.stringify(value));
+    }
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    }
+    function escapeAttr(value) { return escapeHtml(value).replace(/`/g, "&#96;"); }
+
+    prevBtn.addEventListener("click", goPrev);
+    nextBtn.addEventListener("click", goNext);
+    clearBtn.addEventListener("click", confirmRestart);
+    main.addEventListener("click", (event) => {
+      if (event.target.closest("#resultRestartBtn")) {
+        restart();
+        return;
+      }
+      const button = event.target.closest("button.choice");
+      if (!button) return;
+      const allSteps = steps();
+      const step = allSteps[stepIndex];
+      if (!step || step.id !== button.dataset.stepId) return;
+      setValue(step.id, button.dataset.optionValue, step);
+    });
+    render();
+  </script>
+</body>
+</html>
